@@ -9,11 +9,12 @@ import java.awt.image.Kernel;
 public class ImageUtilities {
 
     /**
-     * image, preceded by the EMNIST conversion pipeline
-     * @param img the input image, with arbitrary size (ideally, square in ratio)
-     * @return a 28x28 image
+     * Applies EMNIST image conversion pipeline, described in the paper.
+     *
+     * @param img the input image, with arbitrary size (ideally, square in ratio).
+     * @return a converted 28x28 image
      */
-    public static BufferedImage processEMNISTPipeline(BufferedImage img) {
+    public static BufferedImage applyEMNISTConversion(BufferedImage img) {
         // === MNIST pipeline from paper:
         // https://arxiv.org/pdf/1702.05373v1
 
@@ -97,6 +98,11 @@ public class ImageUtilities {
         return image;
     }
 
+    /**
+     * Converts a grayscale image to pixel data.
+     * @param img the image to convert
+     * @return pixel data
+     */
     public static double[] imageToDoubleArray(BufferedImage img) {
         if (img == null) {
             throw new IllegalArgumentException("Image cannot be null.");

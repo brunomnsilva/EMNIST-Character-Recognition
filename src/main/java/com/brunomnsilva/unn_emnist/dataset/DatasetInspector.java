@@ -9,7 +9,7 @@ import com.brunomnsilva.neuralnetworks.dataset.*;
 import javax.swing.*;
 
 /**
- * Program that opens a EMINST (converted) dataset and allows to visualize the character images.
+ * Program to inspect images in a EMNIST dataset.
  *
  * @author brunomnsilva
  */

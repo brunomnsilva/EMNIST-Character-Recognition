@@ -27,16 +27,6 @@ public class GrayscaleImagePanel extends JPanel {
 
         // Scale up the panel for better visibility
         setPreferredSize(new Dimension(width * 10, height * 10));
-
-        /*
-        // Save the image as PNG, for testing purposes
-        try {
-            ImageIO.write(image, "png", new File("dataset/digits/mnist_output.png"));
-            System.out.println("Saved MNIST image as mnist_output.png");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-        */
     }
 
     @Override

@@ -1,8 +1,24 @@
 package com.brunomnsilva.unn_emnist.utils;
 
+/**
+ * A utility class that provides methods for displaying data in the console.
+ *
+ * @author brunomnsilva
+ */
 public class ConsoleUtilities {
 
-    public static void printSoftmaxBars(double[] softmax, String[] labels) {
+/**
+ * Prints a simple bar chart representation of softmax probabilities to the console.
+ * <p>
+ * Each label is displayed alongside a bar made of "█" characters,
+ * with the length proportional to its corresponding softmax value.
+ * </p>
+ *
+ * @param softmax an array of softmax probabilities (values between 0 and 1)
+ * @param labels  an array of labels corresponding to each probability
+ * @throws IllegalArgumentException if {@code softmax} and {@code labels} have different lengths
+ */
+public static void printSoftmaxBars(double[] softmax, String[] labels) {
         if (softmax.length != labels.length) {
             throw new IllegalArgumentException("Softmax and labels must have the same length");
         }

@@ -77,7 +77,7 @@ public class FreeDrawPanelWithCallback extends JPanel {
 
     private void processDrawing() {
         // Perform EMNIST conversion
-        BufferedImage converted = ImageUtilities.processEMNISTPipeline(canvas);
+        BufferedImage converted = ImageUtilities.applyEMNISTConversion(canvas);
 
         // Convert to array format
         double[] data = ImageUtilities.imageToDoubleArray(converted);

@@ -22,7 +22,7 @@ import java.util.stream.IntStream;
 /**
  * Performs conversion of EMNIST format datasets to Ubiquitous Neural Networks library format.
  * <p>
- * Original datasets: https://www.kaggle.com/datasets/crawford/emnist
+ * Original datasets at: https://www.kaggle.com/datasets/crawford/emnist
  * </p>
  *
  * @author brunomnsilva
@@ -132,33 +132,38 @@ public class EMNISTConverter {
             digit 1 -> [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
         */
 
-
-        convertDataset("dataset/digits/emnist-digits-train.csv",
-                "dataset/digits/emnist-digits-train.data",
+        System.out.println("ℹ️ Converting EMNIST Digits Dataset (Train)... ");
+        convertDataset("datasets/digits/emnist-digits-train.csv",
+                "datasets/digits/emnist-digits-train.data",
                 "EMNIST Digits Dataset (Train)",
                 784,
                 10,
                 digit2onehot);
 
-        convertDataset("dataset/digits/emnist-digits-test.csv",
-                "dataset/digits/emnist-digits-test.data",
+        System.out.println("ℹ️ Converting EMNIST Digits Dataset (Test)... ");
+        convertDataset("datasets/digits/emnist-digits-test.csv",
+                "datasets/digits/emnist-digits-test.data",
                 "EMNIST Digits Dataset (Test)",
                 784,
                 10,
                 digit2onehot);
 
-        convertDataset("dataset/letters/emnist-letters-train.csv",
-                "dataset/letters/emnist-letters-train.data",
+        System.out.println("ℹ️ Converting EMNIST Letters Dataset (Train)... ");
+        convertDataset("datasets/letters/emnist-letters-train.csv",
+                "datasets/letters/emnist-letters-train.data",
                 "EMNIST Letters Dataset (Train)",
                 784,
                 26,
                 letter2onehot);
 
-        convertDataset("dataset/letters/emnist-letters-test.csv",
-                "dataset/letters/emnist-letters-test.data",
+        System.out.println("ℹ️ Converting EMNIST Letters Dataset (Test)... ");
+        convertDataset("datasets/letters/emnist-letters-test.csv",
+                "datasets/letters/emnist-letters-test.data",
                 "EMNIST Letters Dataset (Test)",
                 784,
                 26,
                 letter2onehot);
+
+        System.out.println("Done.");
     }
 }

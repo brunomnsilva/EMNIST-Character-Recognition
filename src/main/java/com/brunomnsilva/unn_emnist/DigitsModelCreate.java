@@ -12,6 +12,17 @@ import com.brunomnsilva.unn_emnist.utils.MLPUtilities;
 
 import java.io.IOException;
 
+/**
+ * Simple training program for creating and testing an MLP model
+ * on the EMNIST Digits dataset.
+ * <p>
+ * Loads the dataset, normalizes it, builds a small neural network,
+ * trains it using backpropagation, shows training progress, evaluates the final accuracy
+ * and stores the model.
+ * </p>
+ *
+ * @author brunomnsilva
+ */
 public class DigitsModelCreate {
     public static void main(String[] args) throws InvalidDatasetFormatException, IOException {
 

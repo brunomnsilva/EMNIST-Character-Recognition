@@ -5,12 +5,11 @@ import com.brunomnsilva.neuralnetworks.view.GenericWindow;
 import java.util.function.Consumer;
 
 /**
- * Debugging program to visually check the image conversion made to match the EMNIST conversion
- * described in the paper.
+ * Demo program to visualize the converted image from the HandwritingDrawPanel.
  *
  * @author brunomnsilva
  */
-public class FreeDrawToImageChecker {
+public class HandwritingDrawToImageChecker {
     public static void main(String[] args) {
 
         Consumer<double[]> callback = data -> {
@@ -19,7 +18,7 @@ public class FreeDrawToImageChecker {
             window.setVisible(true);
         };
 
-        final FreeDrawPanelWithCallback drawPanel = new FreeDrawPanelWithCallback(400, 400, callback);
+        final HandwritingDrawPanel drawPanel = new HandwritingDrawPanel(400, 400, callback);
         GenericWindow window = GenericWindow.horizontalLayout("Draw something!", drawPanel);
         window.exitOnClose();
         window.setVisible(true);

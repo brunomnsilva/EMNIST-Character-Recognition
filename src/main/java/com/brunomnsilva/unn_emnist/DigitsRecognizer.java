@@ -1,20 +1,26 @@
 package com.brunomnsilva.unn_emnist;
 
 import com.brunomnsilva.neuralnetworks.core.VectorN;
-import com.brunomnsilva.neuralnetworks.dataset.Dataset;
-import com.brunomnsilva.neuralnetworks.dataset.DatasetNormalization;
 import com.brunomnsilva.neuralnetworks.dataset.InvalidDatasetFormatException;
-import com.brunomnsilva.neuralnetworks.dataset.MinMaxNormalization;
 import com.brunomnsilva.neuralnetworks.models.mlp.MLPNetwork;
 import com.brunomnsilva.neuralnetworks.view.GenericWindow;
 import com.brunomnsilva.unn_emnist.dataset.EMNISTConverter;
-import com.brunomnsilva.unn_emnist.ui.FreeDrawPanelWithCallback;
+import com.brunomnsilva.unn_emnist.ui.HandwritingDrawPanel;
 import com.brunomnsilva.unn_emnist.utils.ConsoleUtilities;
-import com.brunomnsilva.unn_emnist.utils.MLPUtilities;
 
 import java.io.IOException;
 import java.util.function.Consumer;
 
+/**
+ * Simple demo for recognizing hand-drawn digits using a trained MLP model.
+ * <p>
+ * Loads a saved network, opens a drawing panel for user input,
+ * classifies drawn digits in real time, and optionally evaluates
+ * the model on a test dataset.
+ * </p>
+ *
+ * @author brunomnsilva
+ */
 public class DigitsRecognizer {
     public static void main(String[] args) throws InvalidDatasetFormatException, IOException {
 
@@ -37,12 +43,13 @@ public class DigitsRecognizer {
         };
 
 
-        FreeDrawPanelWithCallback drawPanel = new FreeDrawPanelWithCallback(400, 400, callback);
+        HandwritingDrawPanel drawPanel = new HandwritingDrawPanel(400, 400, callback);
         GenericWindow window = GenericWindow.horizontalLayout("Draw a digit!", drawPanel);
         window.exitOnClose();
         window.setVisible(true);
 
-        //==
+        //== Optional (test the loaded model against the test dataset, if files are present).
+        /*
         Dataset testSet = new Dataset("dataset/digits/emnist-digits-test.data");
         DatasetNormalization normalization = new MinMaxNormalization(testSet);
         normalization.normalize(testSet);
@@ -50,8 +57,10 @@ public class DigitsRecognizer {
         System.out.println("Testing network with test dataset ...");
         double accuracy = MLPUtilities.testNetwork(network, testSet);
         System.out.println(String.format("-- Network Accuracy: %.2f %%", accuracy) );
+        */
     }
 
+    /** Returns an array of string labels "0"–"9" for display. */
     private static String[] getNumberLabels() {
         // Create {"1", "2", ..., "9"}
         String[] labels = new String[10];

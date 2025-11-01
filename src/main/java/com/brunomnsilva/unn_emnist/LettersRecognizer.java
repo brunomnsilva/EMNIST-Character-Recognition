@@ -8,13 +8,23 @@ import com.brunomnsilva.neuralnetworks.dataset.MinMaxNormalization;
 import com.brunomnsilva.neuralnetworks.models.mlp.MLPNetwork;
 import com.brunomnsilva.neuralnetworks.view.GenericWindow;
 import com.brunomnsilva.unn_emnist.dataset.EMNISTConverter;
-import com.brunomnsilva.unn_emnist.ui.FreeDrawPanelWithCallback;
+import com.brunomnsilva.unn_emnist.ui.HandwritingDrawPanel;
 import com.brunomnsilva.unn_emnist.utils.ConsoleUtilities;
 import com.brunomnsilva.unn_emnist.utils.MLPUtilities;
 
 import java.io.IOException;
 import java.util.function.Consumer;
 
+/**
+ * Simple demo for recognizing hand-drawn letters using a trained MLP model.
+ * <p>
+ * Loads a saved network, opens a drawing panel for user input,
+ * classifies drawn digits in real time, and optionally evaluates
+ * the model on a test dataset.
+ * </p>
+ *
+ * @author brunomnsilva
+ */
 public class LettersRecognizer {
     public static void main(String[] args) throws InvalidDatasetFormatException, IOException {
 
@@ -38,12 +48,13 @@ public class LettersRecognizer {
         };
 
 
-        FreeDrawPanelWithCallback drawPanel = new FreeDrawPanelWithCallback(400, 400, callback);
+        HandwritingDrawPanel drawPanel = new HandwritingDrawPanel(400, 400, callback);
         GenericWindow window = GenericWindow.horizontalLayout("Draw a letter!", drawPanel);
         window.exitOnClose();
         window.setVisible(true);
 
-        //==
+        //== Optional (test the loaded model against the test dataset, if files are present).
+        /*
         Dataset testSet = new Dataset("dataset/letters/emnist-letters-test.data");
         DatasetNormalization normalization = new MinMaxNormalization(testSet);
         normalization.normalize(testSet);
@@ -51,13 +62,20 @@ public class LettersRecognizer {
         System.out.println("Testing network with test dataset ...");
         double accuracy = MLPUtilities.testNetwork(network, testSet);
         System.out.println(String.format("-- Network Accuracy: %.2f %%", accuracy) );
+        */
     }
 
+    /**
+     * Converts a argmax index to the corresponding number.
+     * @param index the argmax index.
+     * @return the number in the form of String.
+     */
     private static String indexToLetter(int index) {
         char letter = (char)(65 + index);
         return Character.toString(letter);
     }
 
+    /** Returns an array of string labels "A"–"Z" for display. */
     private static String[] getLetterLabels() {
         // Create {"A", "B", ..., "Z"}
         String[] labels = new String[26];

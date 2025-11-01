@@ -6,13 +6,40 @@ import java.awt.image.BufferedImageOp;
 import java.awt.image.ConvolveOp;
 import java.awt.image.Kernel;
 
+/**
+ * A collection of utility methods for processing and converting images,
+ * particularly for preparing handwritten character data following the
+ * EMNIST/MNIST preprocessing pipeline.
+ * <p>
+ * This class provides tools to:
+ * <ul>
+ *   <li>Apply the EMNIST-style normalization and resizing pipeline</li>
+ *   <li>Convert grayscale pixel arrays to {@link BufferedImage}</li>
+ *   <li>Convert images back into normalized pixel arrays</li>
+ * </ul>
+ * </p>
+ *
+ * @author brunomnsilva
+ */
 public class ImageUtilities {
 
     /**
-     * Applies EMNIST image conversion pipeline, described in the paper.
+     * Applies the EMNIST image preprocessing pipeline as described in
+     * the paper
+     * <a href="https://arxiv.org/pdf/1702.05373v1" target="_blank">
+     * "EMNIST: an extension of MNIST to handwritten letters"</a>.
+     * <p>
+     * This method performs the following steps:
+     * <ol>
+     *   <li>Applies a Gaussian blur to smooth the input image</li>
+     *   <li>Determines the bounding box of the handwritten region</li>
+     *   <li>Centers the cropped region in a square frame with a border</li>
+     *   <li>Scales the result to a 28×28 pixel image (MNIST format)</li>
+     * </ol>
+     * </p>
      *
-     * @param img the input image, with arbitrary size (ideally, square in ratio).
-     * @return a converted 28x28 image
+     * @param img the input {@link BufferedImage}, ideally square in aspect ratio
+     * @return a 28×28 preprocessed image suitable for EMNIST/MNIST networks
      */
     public static BufferedImage applyEMNISTConversion(BufferedImage img) {
         // === MNIST pipeline from paper:
@@ -72,11 +99,17 @@ public class ImageUtilities {
     }
 
     /**
-     * Converts pixel data to an image.
-     * @param pixels array of double values [0,1] representing pixel intensities
-     * @param width image width
-     * @param height image height
-     * @return the converted image
+     * Converts an array of grayscale pixel values into a {@link BufferedImage}. 🌈
+     * <p>
+     * The pixel values should be normalized doubles in the range [0, 1],
+     * where 0 represents black and 1 represents white.
+     * </p>
+     *
+     * @param pixels the pixel data array (length = width × height)
+     * @param width  the image width
+     * @param height the image height
+     * @return a grayscale {@link BufferedImage} representation of the input pixel array
+     * @throws IllegalArgumentException if {@code pixels.length != width × height}
      */
     public static BufferedImage doubleArrayToImage(double[] pixels, int width, int height) {
         if (pixels.length != width * height) {
@@ -99,9 +132,20 @@ public class ImageUtilities {
     }
 
     /**
-     * Converts a grayscale image to pixel data.
-     * @param img the image to convert
-     * @return pixel data
+     * Converts a grayscale {@link BufferedImage} into a double array of
+     * normalized pixel values. 🎨
+     * <p>
+     * Each pixel is converted to a grayscale intensity using the
+     * luminosity method:
+     * <pre>
+     * gray = 0.299 * R + 0.587 * G + 0.114 * B
+     * </pre>
+     * Values are normalized to [0, 1], where 0 = black and 1 = white.
+     * </p>
+     *
+     * @param img the input image to convert (must not be {@code null})
+     * @return a double array of grayscale pixel intensities
+     * @throws IllegalArgumentException if {@code img} is {@code null}
      */
     public static double[] imageToDoubleArray(BufferedImage img) {
         if (img == null) {

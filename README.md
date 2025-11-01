@@ -1,8 +1,8 @@
-# EMNIST MLP Recognition Demo
+# EMNIST Character Recognition
 
 ![Language: Java](https://img.shields.io/badge/Language-Java-blue) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md) 
 
-This repository demonstrates how to use the [UbiquitousNeuralNetworks](https://github.com/brunomnsilva/UbiquitousNeuralNetworks) Java library to **train and deploy Multilayer Perceptron (MLP)** models for recognizing handwritten **digits and letters** from the [EMNIST dataset](https://www.kaggle.com/datasets/crawford/emnist).
+This repository demonstrates the use of the [UbiquitousNeuralNetworks](https://github.com/brunomnsilva/UbiquitousNeuralNetworks) Java library to **train and deploy Multilayer Perceptron (MLP)** models for recognizing handwritten **digits and letters** from the [EMNIST dataset](https://www.kaggle.com/datasets/crawford/emnist).
 
 ## 🧠 Overview
 

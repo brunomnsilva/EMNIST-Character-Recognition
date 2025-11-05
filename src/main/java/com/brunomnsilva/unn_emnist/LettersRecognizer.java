@@ -43,8 +43,8 @@ public class LettersRecognizer {
             // Get argmax from response
             int letterClassCode = EMNISTConverter.onehot2letter.apply( output.values() ).intValue(); // {1, 2, ..., 26}
 
-            System.out.printf("🎯 The neural network model says the letter is a '%s'\n", indexToLetter(letterClassCode - 1));
             ConsoleUtilities.printSoftmaxBars(output.values(), getLetterLabels());
+            System.out.printf("🎯 The neural network model says the letter is a '%s'\n", indexToLetter(letterClassCode - 1));
         };
 
 

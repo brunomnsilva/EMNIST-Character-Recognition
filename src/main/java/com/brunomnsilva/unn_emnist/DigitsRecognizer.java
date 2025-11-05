@@ -38,8 +38,8 @@ public class DigitsRecognizer {
 
             int number = EMNISTConverter.onehot2digit.apply( output.values() ).intValue(); // {0, 2, ..., 9}
 
-            System.out.printf("🎯 The neural network model says the digit is a '%d'\n", number);
             ConsoleUtilities.printSoftmaxBars(output.values(), getNumberLabels());
+            System.out.printf("🎯 The neural network model says the digit is a '%d'\n", number);
         };
 
 
